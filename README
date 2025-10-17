@@ -1,0 +1,137 @@
+CREATE DATABASE football_management;
+USE football_management;
+
+
+CREATE TABLE Player (
+  playerID INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100),
+  age INT,
+  position VARCHAR(50),
+  contractInfo VARCHAR(255)
+);
+
+
+CREATE TABLE Coach (
+  coachID INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100),
+  role VARCHAR(50),
+  specialty VARCHAR(100)
+);
+
+
+CREATE TABLE MatchInfo (
+  matchID INT PRIMARY KEY AUTO_INCREMENT,
+  date DATE,
+  opponent VARCHAR(100),
+  location VARCHAR(100),
+  result VARCHAR(50)
+);
+
+
+CREATE TABLE TrainingSession (
+  sessionID INT PRIMARY KEY AUTO_INCREMENT,
+  date DATE,
+  time TIME,
+  location VARCHAR(100),
+  coachID INT,
+  FOREIGN KEY (coachID) REFERENCES Coach(coachID)
+);
+
+
+CREATE TABLE PlayerMatch (
+  playerID INT,
+  matchID INT,
+  PRIMARY KEY (playerID, matchID),
+  FOREIGN KEY (playerID) REFERENCES Player(playerID),
+  FOREIGN KEY (matchID) REFERENCES MatchInfo(matchID)
+);
+
+CREATE TABLE PlayerTraining (
+  playerID INT,
+  sessionID INT,
+  PRIMARY KEY (playerID, sessionID),
+  FOREIGN KEY (playerID) REFERENCES Player(playerID),
+  FOREIGN KEY (sessionID) REFERENCES TrainingSession(sessionID)
+);
+
+ CREATE TABLE PerformanceRecord (
+    recordID INT PRIMARY KEY AUTO_INCREMENT,
+    playerID INT,
+    matchID INT,
+    goals INT,
+    assists INT,
+    cards INT,
+    minutesPlayed INT,
+    FOREIGN KEY (playerID) REFERENCES Player(playerID),
+    FOREIGN KEY (matchID) REFERENCES MatchInfo(matchID)
+);
+
+     CREATE TABLE InjuryRecord (
+    injuryID INT PRIMARY KEY AUTO_INCREMENT,
+    playerID INT,
+    description VARCHAR(255),
+    startDate DATE,
+    expectedRecovery DATE,
+    FOREIGN KEY (playerID) REFERENCES Player(playerID)
+);
+
+ CREATE TABLE TeamManager (
+    managerID INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    contactInfo VARCHAR(100)
+);
+
+--INSERTED DATA
+INSERT INTO Player (playerID, name, age, position, contractInfo) VALUES
+(1, 'John Smith', 24, 'Forward', '2-year contract'),
+(2, 'Alex Tan', 21, 'Goalkeeper', '3-year contract');
+
+INSERT INTO TeamManager (name, contactInfo) VALUES
+('James Adams', 'j.adams@club.com');
+
+INSERT INTO MatchInfo (date, opponent, location, result)
+VALUES
+('2025-10-01', 'Team A', 'Home', 'Win 3-1'),
+('2025-10-05', 'Team B', 'Away', 'Draw 1-1');
+
+INSERT INTO Coach (coachID, name, role, specialty) VALUES
+(1, 'Mark Lee', 'Head Coach', 'Offense');
+
+INSERT INTO InjuryRecord (playerID, description, startDate, expectedRecovery)
+VALUES
+(2, 'Hamstring Strain', '2025-10-07', '2025-10-20');
+
+INSERT INTO PlayerMatch (playerID, matchID)
+VALUES (1, 1),
+(2, 1);
+
+INSERT INTO PlayerTraining (playerID, sessionID)
+VALUES
+(1, 3),
+(2, 3),
+(1, 4),
+(2, 4);
+
+INSERT INTO PerformanceRecord (recordID, playerID, matchID, goals, assists, cards, minutesPlayed) VALUES
+(4, 1, 1, 2, 1, 0, 90),
+(5, 1, 2, 1, 0, 1, 85),
+(6, 2, 1, 0, 0, 0, 90);
+
+INSERT INTO TrainingSession (date, time, location, coachID) VALUES
+('2025-10-10', '10:00:00', 'Main Stadium', 1),
+('2025-10-10', '10:00:00', 'Main Stadium', 1);
+
+
+SHOW TABLES;
+SELECT * FROM Player;
+SELECT * FROM TeamManager;
+SELECT * FROM MatchInfo;
+SELECT * FROM Coach;
+SELECT * FROM TrainingSession;
+SELECT * FROM PerformanceRecord;
+SELECT * FROM InjuryRecord;
+SELECT * FROM PlayerMatch;
+SELECT * FROM PlayerTraining;
+
+
+
